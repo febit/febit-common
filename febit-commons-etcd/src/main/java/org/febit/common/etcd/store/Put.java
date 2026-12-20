@@ -20,7 +20,7 @@ import java.util.List;
 /**
  * Data carrier for batch put operations, supporting three write modes.
  *
- * <p>When used in {@link EtcdAccessor#putBatch(List, SidePut[])}}, all conditions are checked
+ * <p>When used in {@link EtcdAccessor#putBatch(List, SidePut[])}, all conditions are checked
  * in a single etcd transaction — the entire batch succeeds or fails atomically.
  *
  * <h3>Factory methods</h3>

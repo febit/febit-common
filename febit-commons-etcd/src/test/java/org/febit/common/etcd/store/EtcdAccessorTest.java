@@ -50,7 +50,7 @@ import static org.mockito.Mockito.when;
 class EtcdAccessorTest {
 
     private static EtcdAccessor<String, String> accessor(KV kv, Watch watch) {
-        return EtcdAccessor.<String, String>builder()
+        return EtcdAccessorImpl.<String, String>builder()
                 .kv(kv)
                 .watch(watch)
                 .codec(TestCodecs.stringKVCodec())
@@ -137,6 +137,9 @@ class EtcdAccessorTest {
     void listWithPrefixDecodesAllMatchingKeys() {
         var kv = mock(KV.class, RETURNS_DEEP_STUBS);
         var resp = mock(GetResponse.class);
+        var header = mock(Header.class);
+        when(header.getRevision()).thenReturn(5L);
+        when(resp.getHeader()).thenReturn(header);
         when(resp.getKvs()).thenReturn(List.of(
                 kvOf("p/a", "1", 1L),
                 kvOf("p/b", "2", 2L)
@@ -236,7 +239,7 @@ class EtcdAccessorTest {
         var header = mock(Header.class);
         when(header.getRevision()).thenReturn(11L);
         when(resp.getHeader()).thenReturn(header);
-        when(kv.put(any(), any())).thenReturn(CompletableFuture.completedFuture(resp));
+        when(kv.put(any(), any(), any())).thenReturn(CompletableFuture.completedFuture(resp));
 
         var accessor = accessor(kv, mock(Watch.class));
         assertEquals(11L, accessor.put("k", "v"));

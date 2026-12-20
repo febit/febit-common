@@ -35,7 +35,7 @@ class SidePutTest {
     }
 
     private static EtcdAccessor<String, String> accessor() {
-        return EtcdAccessor.<String, String>builder()
+        return EtcdAccessorImpl.<String, String>builder()
                 .kv(mock(KV.class))
                 .watch(mock(Watch.class))
                 .codec(codec())
